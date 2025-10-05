@@ -1,0 +1,30 @@
+<div class="history-container">
+  <h2>Guess History</h2>
+
+  @if (history.length > 0) {
+    <table>
+      <thead>
+      <tr>
+        <th>Number</th>
+        <th>Result</th>
+      </tr>
+      </thead>
+      <tbody>
+        @for (i of history; track i) {
+          <tr>
+            <td>{{ i.number }}</td>
+            <td>{{ i.result }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>No history available.</p>
+  }
+
+  <button (click)="clearHistory()">Clear History</button>
+
+  <div class="navigation">
+    <a routerLink="">Back to Game Page</a>
+  </div>
+</div>

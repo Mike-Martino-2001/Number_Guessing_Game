@@ -1,0 +1,33 @@
+<div class="game-container">
+  <h2>Guess a number between 1 and 10: </h2>
+
+  <input
+    type="number"
+    [(ngModel)]="userGuess"
+    [disabled]="gameOver"
+    min="1"
+    max="10"
+    placeholder="Enter #"
+    />
+  <button (click)="checkGuess()" [disabled]="gameOver">OK</button>
+  <button (click)="showNumber()" [disabled]="gameOver">Show Number</button>
+
+  <div class="message">
+    <p>
+      @if(message){
+        {{message}}
+      }
+    </p>
+  </div>
+
+  <div class="play-again">
+    @if(gameOver){
+      <button (click)="playAgain()">Play Again</button>
+    }
+  </div>
+
+  <div class="navigation">
+    <a routerLink="/history">Go to History Page</a>
+  </div>
+
+</div>
